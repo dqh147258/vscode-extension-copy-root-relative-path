@@ -1,0 +1,46 @@
+{
+  "name": "copy-root-relative-path",
+  "displayName": "Copy Root Relative Path",
+  "description": "Copy file path relative to workspace root directory",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copyRootRelativePath.copyPath",
+        "title": "Copy Relative Path From Root"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "copyRootRelativePath.copyPath",
+          "group": "6_copypath@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "copyRootRelativePath.copyPath",
+          "group": "6_copypath@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}
